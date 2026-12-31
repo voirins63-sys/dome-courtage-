@@ -1,5 +1,6 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { AppointmentSection } from './components/AppointmentSection';
 import { TrustSection } from './components/TrustSection';
 import { ArrowRight } from 'lucide-react';
 import { ContactAudience, Realisation } from './data/brokerageData';
@@ -35,7 +36,7 @@ function resolveHashToRoute(rawHash: string): { page: PageId; anchorId?: string 
   if (hash === 'contact') {
     return { page: 'contact' };
   }
-  if (hash === 'maquette-3d' || hash === 'avantages') {
+  if (hash === 'maquette-3d' || hash === 'rendez-vous' || hash === 'avantages') {
     return { page: 'accueil', anchorId: hash };
   }
   return { page: 'accueil' };
@@ -75,6 +76,8 @@ export default function App() {
     ogUrlMeta.setAttribute('content', canonicalUrl);
   }, []);
 
+  const shownPage = useRef(activePage);
+
   // Scroll to target anchor after page renders, or top on page switch
   useEffect(() => {
     if (pendingAnchor) {
@@ -83,11 +86,13 @@ export default function App() {
         if (el) {
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
+        shownPage.current = activePage;
         setPendingAnchor(undefined);
       });
       return () => window.cancelAnimationFrame(id);
     }
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (shownPage.current !== activePage) window.scrollTo({ top: 0, behavior: 'auto' });
+    shownPage.current = activePage;
   }, [activePage, pendingAnchor]);
 
   // Listen to browser back/forward hash navigation
@@ -169,11 +174,14 @@ export default function App() {
         {activePage === 'accueil' && (
           <>
             <Hero
+              onBook={() => navigate('accueil', 'rendez-vous')}
               onScrollTo3D={() => navigate('accueil', 'maquette-3d')}
               onOpenArtisan={() => handleSelectAudience('artisan')}
             />
 
             <TrustSection />
+
+            <AppointmentSection />
 
             <AdvantagesSection
               onSelectAudience={handleSelectAudience}
@@ -317,7 +325,7 @@ export default function App() {
       {activePage !== 'contact' && (
         <div className="sm:hidden fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-30 flex gap-2 rounded-full bg-white/90 backdrop-blur-xl p-2 shadow-2xl border border-[#DCE3D8]">
           <a href="tel:+33473194280" className="flex-1 rounded-full py-3 text-center text-sm font-bold border border-[#182C22]/20">Appeler</a>
-          <button type="button" onClick={() => navigate('contact')} className="flex-1 rounded-full py-3 text-sm font-bold text-white bg-[#2A6B4A]">Devis gratuit</button>
+          <button type="button" onClick={() => navigate('accueil', 'rendez-vous')} className="flex-1 rounded-full py-3 text-sm font-bold text-white bg-[#2A6B4A]">Prendre RDV</button>
         </div>
       )}
       <div className="scroll-progress" aria-hidden="true" />

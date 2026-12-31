@@ -72,3 +72,9 @@ main section button.text-left, main section a.text-left { border-radius: 16px; }
 }
 @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (max-width: 639px) { footer { padding-bottom: 96px; } }
+
+/* Confort tactile et lisibilité */
+button, a { touch-action: manipulation; }
+button:active { scale: .98; }
+@media (max-width: 639px) { input, select, textarea { font-size: 16px !important; min-height: 44px; } input[type="checkbox"], input[type="radio"] { min-height: 0; } }
+h1, h2, h3 { text-wrap: balance; }

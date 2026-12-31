@@ -71,11 +71,11 @@ export function Header({ activePage, onNavigate }: HeaderProps) {
 
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href="#contact"
-            onClick={(e) => handleNavClick(e, 'contact')}
+            href="#rendez-vous"
+            onClick={(e) => handleNavClick(e, 'accueil', 'rendez-vous')}
             className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white bg-[#2A6B4A] hover:bg-[#1F5338] rounded-full shadow-[0_4px_12px_rgba(42,107,74,0.2)] transition-all duration-150 whitespace-nowrap shrink-0"
           >
-            Demander un devis
+            Prendre rendez-vous
           </a>
 
           <button
@@ -117,11 +117,11 @@ export function Header({ activePage, onNavigate }: HeaderProps) {
               );
             })}
             <a
-              href="#contact"
-              onClick={(e) => handleNavClick(e, 'contact')}
+              href="#rendez-vous"
+              onClick={(e) => handleNavClick(e, 'accueil', 'rendez-vous')}
               className="mt-3 inline-flex items-center justify-center px-5 py-3 text-sm font-medium text-white bg-[#2A6B4A] hover:bg-[#1F5338] rounded-sm transition-colors whitespace-nowrap"
             >
-              Demander un devis
+              Prendre rendez-vous
             </a>
           </nav>
         </div>
