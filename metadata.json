@@ -1,0 +1,6 @@
+{
+  "name": "Courtage des Dômes",
+  "description": "Courtage en travaux indépendant en Auvergne : toiture, façade, isolation, menuiserie, pompe à chaleur et énergie, ainsi que rénovation intérieure complète (sols, murs, plafonds, chauffage, plomberie, électricité).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
